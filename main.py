@@ -1,6 +1,6 @@
 import os
 import re
-name, = os.listdir('/input')
+name,= os.listdir('/input')
 for maze in re.split('\d+ .*', open('/input/' + name).read())[1:]:
     width = maze.find('\n', 1)
     maze += '#' * width
@@ -13,4 +13,4 @@ for maze in re.split('\d+ .*', open('/input/' + name).read())[1:]:
             if maze[nxt] > '#' and dist[nxt] == -1:
                 dist[nxt] = dist[node] + 1
                 queue.append(nxt)
-    print(dist[maze.find('E')], file=open('/output/' + name[:-2] + 'out', 'a'))
+    print(dist[maze.find('E')], file = open('/output/' + name[:-2] + 'out', 'a'))
